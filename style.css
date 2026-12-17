@@ -1,0 +1,849 @@
+/* =========================================================
+   BOTANICAL EDITORIAL WEDDING INVITATION — EXTERNAL CSS
+   ========================================================= */
+
+:root {
+  --ivory: #faf7f2;
+  --alabaster: #f2ece1;
+  --surface: #ffffff;
+  --sage: #6e7f68;
+  --sage-dark: #4e5d49;
+  --sage-soft: rgba(110, 127, 104, 0.12);
+  --gold: #c5a46d;
+  --gold-soft: rgba(197, 164, 109, 0.25);
+  --ink: #2c2a29;
+  --muted: #6b655e;
+  --border-hairline: rgba(197, 164, 109, 0.35);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-soft: 0 18px 45px rgba(44, 42, 41, 0.08);
+  --shadow-card: 0 10px 30px rgba(44, 42, 41, 0.06);
+  --radius-lg: 20px;
+}
+
+/* Base Reset & Typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-sage {
+  color: var(--sage-dark);
+}
+
+.bg-sage {
+  background-color: var(--sage) !important;
+  color: #fff;
+}
+
+.text-muted-custom {
+  color: var(--muted);
+}
+
+.bg-alabaster {
+  background-color: var(--alabaster);
+}
+
+.section-pad {
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+.eyebrow-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--sage-dark);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-desc {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage), var(--gold));
+  z-index: 1080;
+  transition: width 0.1s linear;
+}
+
+/* Particle Canvas */
+#petalCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1030;
+}
+
+/* Buttons */
+.btn-wedding-primary {
+  background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+  color: #fff;
+  border: 1px solid var(--sage-dark);
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(78, 93, 73, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-wedding-primary:hover,
+.btn-wedding-primary:focus {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(78, 93, 73, 0.36);
+  filter: brightness(1.06);
+}
+
+.btn-wedding-outline {
+  background: transparent;
+  color: var(--sage-dark);
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: all 0.25s ease;
+}
+
+.btn-wedding-outline:hover {
+  background-color: var(--sage);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   1. COVER GATE
+   ========================================================= */
+.cover-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
+}
+
+.cover-gate.is-opened {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/img/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(250, 247, 242, 0.72) 0%,
+    rgba(242, 236, 225, 0.88) 70%,
+    rgba(44, 42, 41, 0.3) 100%
+  );
+  backdrop-filter: blur(3px);
+}
+
+.cover-card {
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.monogram-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+.monogram-badge .amp {
+  font-family: var(--font-script);
+  color: var(--gold);
+  font-size: 1.45rem;
+}
+
+.couple-display {
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.cover-date {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 220px;
+  color: var(--gold);
+}
+
+.ornament-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.guest-box {
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  background: var(--sage-soft);
+  border: 1px dashed rgba(110, 127, 104, 0.4);
+}
+
+.guest-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.guest-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+}
+
+/* =========================================================
+   FLOATING NAVIGATION & AUDIO BUTTON
+   ========================================================= */
+.audio-fab {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sage-dark);
+  box-shadow: var(--shadow-card);
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.audio-fab:hover {
+  transform: scale(1.06);
+  background: #fff;
+}
+
+.audio-fab.is-playing i {
+  animation: spinDisk 4s linear infinite;
+}
+
+@keyframes spinDisk {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.floating-nav {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1040;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 12px 30px rgba(44, 42, 41, 0.12);
+}
+
+.floating-nav .nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.72rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+.floating-nav .nav-link i {
+  font-size: 1rem;
+  margin-bottom: 1px;
+}
+
+.floating-nav .nav-link.active,
+.floating-nav .nav-link:hover {
+  color: #fff;
+  background-color: var(--sage);
+}
+
+/* =========================================================
+   2. HERO SECTION
+   ========================================================= */
+.hero-section {
+  min-height: 100vh;
+  padding: 5rem 0;
+}
+
+.hero-parallax-bg {
+  position: absolute;
+  inset: -40px 0;
+  background-image: url("../assets/img/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 247, 242, 0.82) 0%,
+    rgba(250, 247, 242, 0.72) 55%,
+    rgba(242, 236, 225, 0.96) 100%
+  );
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.script-amp {
+  font-family: var(--font-script);
+  color: var(--gold);
+  font-weight: 400;
+  font-size: 1.15em;
+}
+
+.hero-subtitle {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Hero Stagger Animation (JS-triggered) */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Countdown */
+.countdown-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  padding: 0.9rem 0.5rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-3px);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--sage-dark);
+  line-height: 1.1;
+  transition: transform 0.2s ease;
+}
+
+.countdown-value.tick {
+  transform: scale(1.12);
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--sage-dark);
+  font-size: 1.35rem;
+  z-index: 3;
+  animation: bounceDown 2s infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* =========================================================
+   3. QUOTE & 4. MEMPELAI
+   ========================================================= */
+.quote-frame {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.quote-icon {
+  font-size: 2rem;
+  color: var(--gold);
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-style: italic;
+  color: var(--ink);
+}
+
+.quote-source {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sage-dark);
+}
+
+.couple-card {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.couple-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.arch-photo-frame {
+  width: 220px;
+  height: 270px;
+  border-radius: 120px 120px 18px 18px;
+  overflow: hidden;
+  border: 4px solid var(--alabaster);
+  outline: 1px solid var(--gold);
+  box-shadow: 0 12px 26px rgba(44, 42, 41, 0.12);
+}
+
+.arch-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.couple-card:hover .arch-photo-frame img {
+  transform: scale(1.06);
+}
+
+.couple-img-bride {
+  object-position: 30% 25%;
+}
+
+.couple-img-groom {
+  object-position: 70% 20%;
+}
+
+.role-badge {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.couple-name {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+.parents-text {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.social-pill {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.84rem;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  transition: all 0.25s ease;
+}
+
+.social-pill:hover {
+  background: var(--sage);
+  color: #fff;
+}
+
+.center-ampersand {
+  font-family: var(--font-script);
+  font-size: 4.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* =========================================================
+   5. TIMELINE KISAH CINTA
+   ========================================================= */
+.timeline-wrapper {
+  max-width: 720px;
+  position: relative;
+  padding-left: 34px;
+}
+
+.timeline-wrapper::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--sage));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -34px;
+  top: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.timeline-card {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-year {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+/* =========================================================
+   6. DETAIL ACARA & 7. GALERI & 8. GIFT & 9. RSVP
+   ========================================================= */
+.event-card,
+.gift-card,
+.rsvp-card,
+.wishes-card {
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.event-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.event-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-hairline);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 42, 41, 0.35);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.bank-badge {
+  background: var(--sage-soft);
+  color: var(--sage-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.account-number {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.account-holder {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(110, 127, 104, 0.3);
+  padding: 0.65rem 0.9rem;
+  background-color: var(--ivory);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 0.2rem rgba(110, 127, 104, 0.18);
+  background-color: #fff;
+}
+
+.wishes-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wish-item {
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--ivory);
+  border: 1px solid rgba(197, 164, 109, 0.25);
+  margin-bottom: 0.85rem;
+  animation: wishFadeIn 0.45s ease;
+}
+
+@keyframes wishFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wish-badge {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.wish-badge.hadir {
+  background: rgba(110, 127, 104, 0.16);
+  color: var(--sage-dark);
+}
+
+.wish-badge.ragu {
+  background: rgba(197, 164, 109, 0.22);
+  color: #8a6a33;
+}
+
+.wish-badge.tidak {
+  background: rgba(107, 101, 94, 0.15);
+  color: var(--muted);
+}
+
+.wedding-footer {
+  background: var(--ivory);
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* =========================================================
+   SCROLL REVEAL ANIMATION CLASSES (DRIVEN BY JS)
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translateY(34px);
+}
+
+.reveal-left {
+  transform: translateX(-34px);
+}
+
+.reveal-right {
+  transform: translateX(34px);
+}
+
+.reveal-zoom {
+  transform: scale(0.92);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 576px) {
+  .section-pad {
+    padding: 4rem 0;
+  }
+
+  .floating-nav {
+    width: calc(100% - 24px);
+    padding: 5px 8px;
+  }
+
+  .floating-nav .nav-link {
+    padding: 5px 8px;
+    font-size: 0.68rem;
+  }
+
+  .arch-photo-frame {
+    width: 185px;
+    height: 230px;
+  }
+}
